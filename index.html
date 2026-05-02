@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Strength Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <div class="top-controls">
+        <button class="icon-btn about-btn" id="about-btn" title="About this Tool">
+            <i class="fa-solid fa-circle-info"></i>
+        </button>
+        <div class="theme-toggle" id="theme-toggle" title="Toggle Dark/Light Mode">
+            <i class="fa-solid fa-moon"></i>
+        </div>
+    </div>
+
+    <main class="glass-panel">
+        <header>
+            <div class="icon-container glowing-icon">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h1 class="gradient-text">Password Strength Analyzer</h1>
+            <p>Advanced Real-Time Security Analysis Dashboard</p>
+        </header>
+
+        <section class="input-section">
+            <div class="input-container">
+                <i class="fa-solid fa-lock input-icon"></i>
+                <input type="password" id="password-input" placeholder="Enter your password...">
+                <button type="button" id="toggle-password" class="icon-btn" title="Show/Hide Password">
+                    <i class="fa-solid fa-eye"></i>
+                </button>
+            </div>
+            <div class="action-buttons">
+                <button type="button" id="copy-btn" class="secondary-btn" title="Copy Password">
+                    <i class="fa-regular fa-copy"></i> Copy
+                </button>
+                <button type="button" id="clear-btn" class="secondary-btn" title="Clear Input">
+                    <i class="fa-solid fa-eraser"></i> Clear
+                </button>
+            </div>
+            <div id="breach-warning" class="breach-warning hidden">
+                <i class="fa-solid fa-triangle-exclamation"></i> This password is commonly used and unsafe!
+            </div>
+        </section>
+
+        <section class="strength-meter-section">
+            <div class="strength-header">
+                <span id="strength-label">Waiting for input...</span>
+                <span id="security-score">Overall Score: 0/100</span>
+            </div>
+            <div class="progress-bar-container">
+                <div id="progress-bar" class="progress-bar"></div>
+            </div>
+        </section>
+
+        <div class="main-grid">
+            <!-- Left Column: Analysis -->
+            <div class="left-col">
+                <section class="visual-dashboard card">
+                    <h3><i class="fa-solid fa-chart-simple"></i> Visual Analysis Dashboard</h3>
+                    
+                    <div class="sub-metric">
+                        <div class="sub-metric-header">
+                            <span>Length Score</span>
+                            <span id="score-length">0/100</span>
+                        </div>
+                        <div class="sub-bar-bg"><div id="bar-length" class="sub-bar"></div></div>
+                    </div>
+                    
+                    <div class="sub-metric">
+                        <div class="sub-metric-header">
+                            <span>Complexity Score</span>
+                            <span id="score-complexity">0/100</span>
+                        </div>
+                        <div class="sub-bar-bg"><div id="bar-complexity" class="sub-bar"></div></div>
+                    </div>
+                    
+                    <div class="sub-metric">
+                        <div class="sub-metric-header">
+                            <span>Pattern Safety</span>
+                            <span id="score-pattern">100/100</span>
+                        </div>
+                        <div class="sub-bar-bg"><div id="bar-pattern" class="sub-bar" style="width: 100%; background: var(--color-strong);"></div></div>
+                    </div>
+
+                    <div class="sub-metric">
+                        <div class="sub-metric-header">
+                            <span>Entropy Score (<span id="entropy-value">0</span> bits)</span>
+                            <span id="score-entropy">0/100</span>
+                        </div>
+                        <div class="sub-bar-bg"><div id="bar-entropy" class="sub-bar"></div></div>
+                    </div>
+                </section>
+
+                <section class="analysis-panel card">
+                    <div class="split-panel">
+                        <div class="checklist">
+                            <h3><i class="fa-solid fa-list-check"></i> Checklist</h3>
+                            <ul>
+                                <li id="req-length" class="req-item"><i class="fa-solid fa-circle-xmark"></i> Length >= 8</li>
+                                <li id="req-upper" class="req-item"><i class="fa-solid fa-circle-xmark"></i> Uppercase</li>
+                                <li id="req-lower" class="req-item"><i class="fa-solid fa-circle-xmark"></i> Lowercase</li>
+                                <li id="req-number" class="req-item"><i class="fa-solid fa-circle-xmark"></i> Number</li>
+                                <li id="req-special" class="req-item"><i class="fa-solid fa-circle-xmark"></i> Special Char</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="metrics">
+                            <h3><i class="fa-solid fa-stopwatch"></i> Crack Time</h3>
+                            <div class="crack-time-display" id="crack-time">Instantly</div>
+                            
+                            <h3 class="mt-3"><i class="fa-solid fa-magnifying-glass-chart"></i> Patterns</h3>
+                            <div id="pattern-warnings" class="warnings-container">
+                                <span class="no-warnings">No patterns detected</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="suggestions-panel card">
+                    <h3><i class="fa-solid fa-lightbulb"></i> Suggestions</h3>
+                    <ul id="suggestions-list">
+                        <li>Start typing to get personalized suggestions.</li>
+                    </ul>
+                </section>
+            </div>
+
+            <!-- Right Column: Generator & History -->
+            <div class="right-col">
+                <section class="generator-panel card">
+                    <h3><i class="fa-solid fa-wand-magic-sparkles"></i> Password Generator</h3>
+                    
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <label for="gen-length">Length</label>
+                            <span id="gen-length-val">16</span>
+                        </div>
+                        <input type="range" id="gen-length" min="8" max="20" value="16" class="custom-slider">
+                    </div>
+
+                    <div class="toggle-group">
+                        <label class="toggle-label">
+                            <span>Uppercase Letters</span>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="gen-upper" checked>
+                                <span class="slider round"></span>
+                            </div>
+                        </label>
+                        <label class="toggle-label">
+                            <span>Numbers</span>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="gen-number" checked>
+                                <span class="slider round"></span>
+                            </div>
+                        </label>
+                        <label class="toggle-label">
+                            <span>Symbols</span>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="gen-symbol" checked>
+                                <span class="slider round"></span>
+                            </div>
+                        </label>
+                    </div>
+
+                    <button type="button" id="generate-btn" class="primary-btn mt-3">
+                        Generate & Analyze
+                    </button>
+                </section>
+
+                <section class="history-panel card">
+                    <h3><i class="fa-solid fa-clock-rotate-left"></i> Last 5 Checks</h3>
+                    <ul id="history-list" class="history-list">
+                        <li class="empty-history">No recent checks</li>
+                    </ul>
+                </section>
+            </div>
+        </div>
+
+        <footer>
+            <p>Powered by Real-Time Security Analysis Engine</p>
+        </footer>
+    </main>
+
+    <!-- About Modal -->
+    <div class="modal-overlay" id="about-modal">
+        <div class="modal-content glass-panel">
+            <button class="close-modal" id="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            <h2 class="gradient-text"><i class="fa-solid fa-circle-info"></i> About This Tool</h2>
+            <div class="modal-body">
+                <p>The <strong>Password Strength Visual Analyzer</strong> is a premium, client-side cybersecurity utility designed to evaluate the integrity of your passwords in real-time.</p>
+                
+                <h3><i class="fa-solid fa-microchip"></i> How It Works</h3>
+                <p>This tool utilizes mathematical entropy calculations (<code>E = L × log2(R)</code>) to determine the true strength of a password against brute-force attacks. It does not rely on simple length checks; instead, it looks for:</p>
+                <ul>
+                    <li>Dictionary words and known breached passwords</li>
+                    <li>Keyboard walk patterns (e.g., 'qwerty')</li>
+                    <li>Repeated and sequential characters</li>
+                    <li>Trailing numbers and years</li>
+                </ul>
+
+                <h3><i class="fa-solid fa-user-shield"></i> Privacy First</h3>
+                <p>Your privacy is 100% guaranteed. Because this application runs entirely using <strong>Vanilla JavaScript</strong> within your browser, <strong>your passwords are never sent to a server</strong>. Everything you type remains on your local device.</p>
+                
+                <div class="modal-footer mt-3">
+                    <p>Designed for security professionals and enthusiasts.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
